@@ -82,25 +82,26 @@ the whole effect, in milliseconds. The computer was doing other work.
 
 | | 1920 x 1080 | 2560 x 1440 | 3840 x 2160 |
 |---|---|---|---|
-| Gaussian, 18 | 0.28 | 0.47 | 1.16 |
-| Gaussian, 100 | 0.29 | 0.46 | 1.23 |
-| Gaussian of 4.9 pixels, the slowest | 0.63 | 1.26 | 2.88 |
-| Box, 18 | 0.20 | 0.32 | 0.69 |
-| Box of 9.4 pixels, the slowest | 0.83 | 1.30 | 2.84 |
-| Dual Kawase, 18 | 0.45 | 0.74 | 1.89 |
-| Dual Kawase of 9.4 pixels | 0.39 | 0.67 | 1.84 |
-| Pixelate, 18 | 0.22 | 0.35 | 0.72 |
-| In one direction, 18 | 0.44 | 0.86 | 2.66 |
-| In one direction, 100 | 0.67 | 1.41 | 3.52 |
-| Zoom, 100 | 0.66 | 1.16 | 3.28 |
-| Radial, 100 | 0.89 | 1.44 | 3.22 |
+| Gaussian, 18 | 0.29 | 0.46 | 0.92 |
+| Gaussian, 100 | 0.29 | 0.46 | 0.94 |
+| Gaussian of 4.9 pixels, the slowest | 0.62 | 1.01 | 2.24 |
+| Box, 18 | 0.19 | 0.32 | 0.68 |
+| Box of 9.4 pixels, the slowest | 0.60 | 1.04 | 2.80 |
+| Dual Kawase, 18 | 0.46 | 0.76 | 1.84 |
+| Dual Kawase of 9.4 pixels | 0.46 | 0.67 | 1.68 |
+| Dual Kawase of 4.9 pixels, the slowest | 0.73 | 1.05 | 2.69 |
+| Pixelate, 18 | 0.22 | 0.35 | 0.71 |
+| In one direction, 18 | 0.44 | 0.86 | 2.46 |
+| In one direction, 100 | 0.67 | 1.18 | 2.87 |
+| Zoom, 100 | 0.66 | 1.16 | 2.87 |
+| Radial, 100 | 0.66 | 1.17 | 3.10 |
 
 The weak blurs can cost more than the strong ones: they are made at full size.
 
 
 ## Limits
 
-- Windows only for now, as OpenRecord runs effects on Direct3D 11.
+- Tried on Windows, with Direct3D 11, only: not on Linux or macOS.
 - Where the blur cannot run, is not ready, is too slow or is stopped, the source is
   **not shown at all**, so that it never appears sharp by accident. There is no switch
   for it: the effect uses its 16 settings. This also holds for a blur that hides nothing.
@@ -111,7 +112,7 @@ The weak blurs can cost more than the strong ones: they are made at full size.
   in it.
 - OpenRecord turns an effect off when it takes more than a quarter of a frame, 4.2 ms at
   60 frames a second. The card above stays under it with every kind at 3840 x 2160, by
-  little for the largest motion blurs. Slower cards may go past it.
+  about a millisecond for the largest motion blurs. Slower cards may go past it.
 - A box and the dual Kawase leave more of a text than the Gaussian: see the guide.
 - The effect has not been used in a stream or a recording yet, nor on AMD and
   Intel cards.

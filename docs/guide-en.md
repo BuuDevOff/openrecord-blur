@@ -65,9 +65,9 @@ And keep in mind:
 - Do not hide with a mask that has gray in it: gray lets a part of the source
   through.
 - If the blur cannot run, OpenRecord does not show the source at all, rather than
-  show it sharp. That is the case where OpenRecord does not run effects, as on
-  Linux and macOS for now, while the effect gets ready, when it is too slow for the
-  graphics card, and when the plugin is stopped. This is so for every blur, also one
+  show it sharp. That is the case where OpenRecord cannot run the effect, while the
+  effect gets ready, when it is too slow for the graphics card, and when the plugin
+  is stopped. This is so for every blur, also one
   that hides nothing. A source with the filter removed or switched off by you is
   shown sharp. Look at your picture before you go live.
 - For a password, a card number or a key, do not blur: cover it with an opaque
