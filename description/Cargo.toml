@@ -1,0 +1,16 @@
+# Tests of effect.json with the code of OpenRecord that reads it. Apart from
+# `check`, whose tests need less of OpenRecord to be built.
+[package]
+name = "blur-description"
+version = "1.0.0"
+edition = "2021"
+rust-version = "1.100"
+license = "MIT"
+publish = false
+
+[dev-dependencies]
+openrecord-domain = { git = "https://github.com/BuuDevOff/OpenRecord" }
+openrecord-plugins = { git = "https://github.com/BuuDevOff/OpenRecord" }
+
+[profile.dev]
+debug = 0

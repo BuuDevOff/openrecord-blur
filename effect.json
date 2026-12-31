@@ -1,0 +1,116 @@
+{
+  "passes": [
+    { "shader": "quarter.wgsl", "shrink": 4, "only_when": ["type", "soft"] },
+    { "shader": "sixteenth.wgsl", "shrink": 16, "only_when": ["type", "soft"] },
+    { "shader": "wide-across.wgsl", "shrink": 16, "only_when": ["type", "soft"] },
+    { "shader": "wide-down.wgsl", "shrink": 16, "only_when": ["type", "soft"] },
+    { "shader": "eighth.wgsl", "shrink": 8, "only_when": ["type", "soft"] },
+    { "shader": "middle.wgsl", "shrink": 4, "only_when": ["type", "soft"] },
+    { "shader": "middle-across.wgsl", "shrink": 4, "only_when": ["type", "soft"] },
+    { "shader": "middle-down.wgsl", "shrink": 4, "only_when": ["type", "soft"] },
+    { "shader": "half.wgsl", "shrink": 2, "only_when": ["type", "soft"] },
+    { "shader": "full.wgsl", "only_when": ["type", "soft"] },
+    { "shader": "motion.wgsl", "only_when": ["type", "motion"] },
+    { "shader": "last.wgsl" }
+  ],
+  "grow": { "setting": "margin" },
+  "settings": [
+    {
+      "key": "type", "label": { "en": "Type", "fr": "Type" },
+      "control": {
+        "type": "choice", "default": "soft",
+        "options": [
+          { "value": "soft", "label": { "en": "Blur or pixels", "fr": "Flou ou pixels" } },
+          { "value": "motion", "label": { "en": "Motion", "fr": "Mouvement" } }
+        ]
+      }
+    },
+    {
+      "key": "soft", "label": { "en": "Blur", "fr": "Flou" }, "only_when": ["type", "soft"],
+      "control": {
+        "type": "choice", "default": "gaussian",
+        "options": [
+          { "value": "gaussian", "label": { "en": "Gaussian", "fr": "Gaussien" } },
+          { "value": "box", "label": { "en": "Box", "fr": "Boîte" } },
+          { "value": "kawase", "label": { "en": "Dual Kawase", "fr": "Dual Kawase" } },
+          { "value": "pixelate", "label": { "en": "Pixelate", "fr": "Pixels" } }
+        ]
+      }
+    },
+    {
+      "key": "motion", "label": { "en": "Movement", "fr": "Mouvement" }, "only_when": ["type", "motion"],
+      "control": {
+        "type": "choice", "default": "directional",
+        "options": [
+          { "value": "directional", "label": { "en": "In one direction", "fr": "Dans une direction" } },
+          { "value": "zoom", "label": { "en": "Zoom", "fr": "Zoom" } },
+          { "value": "spin", "label": { "en": "Radial (spin)", "fr": "Radial (rotation)" } }
+        ]
+      }
+    },
+    {
+      "key": "strength", "label": { "en": "Strength", "fr": "Intensité" },
+      "control": { "type": "number", "min": 0, "max": 100, "step": 0.5, "default": 18 }
+    },
+    {
+      "key": "angle", "label": { "en": "Angle (degrees)", "fr": "Angle (degrés)" }, "only_when": ["motion", "directional"],
+      "control": { "type": "number", "min": 0, "max": 180, "step": 1, "default": 0 }
+    },
+    {
+      "key": "area", "label": { "en": "Only an area", "fr": "Seulement une zone" },
+      "control": { "type": "toggle", "default": false }
+    },
+    {
+      "key": "x", "label": { "en": "Center, across (%)", "fr": "Centre, horizontal (%)" },
+      "control": { "type": "number", "min": 0, "max": 100, "step": 0.5, "default": 50 }
+    },
+    {
+      "key": "y", "label": { "en": "Center, down (%)", "fr": "Centre, vertical (%)" },
+      "control": { "type": "number", "min": 0, "max": 100, "step": 0.5, "default": 50 }
+    },
+    {
+      "key": "width", "label": { "en": "Width (%)", "fr": "Largeur (%)" }, "only_when": ["area", "true"],
+      "control": { "type": "number", "min": 1, "max": 100, "step": 0.5, "default": 50 }
+    },
+    {
+      "key": "height", "label": { "en": "Height (%)", "fr": "Hauteur (%)" }, "only_when": ["area", "true"],
+      "control": { "type": "number", "min": 1, "max": 100, "step": 0.5, "default": 50 }
+    },
+    {
+      "key": "roundness", "only_when": ["area", "true"],
+      "label": { "en": "Shape: 0 rectangle, 50 pill, 100 ellipse", "fr": "Forme : 0 rectangle, 50 pilule, 100 ellipse" },
+      "control": { "type": "number", "min": 0, "max": 100, "step": 1, "default": 0 }
+    },
+    {
+      "key": "feather", "label": { "en": "Soft edge", "fr": "Bord doux" }, "only_when": ["area", "true"],
+      "control": { "type": "number", "min": 0, "max": 300, "step": 1, "default": 0 }
+    },
+    {
+      "key": "mask", "label": { "en": "Mask (white is blurred)", "fr": "Masque (le blanc est flouté)" },
+      "control": { "type": "picture" }
+    },
+    {
+      "key": "outside", "label": { "en": "Blur outside the area or mask", "fr": "Flouter hors de la zone ou du masque" },
+      "control": { "type": "toggle", "default": false }
+    },
+    {
+      "key": "margin", "label": { "en": "Past the edges (pixels)", "fr": "Au-delà des bords (pixels)" },
+      "control": { "type": "number", "min": 0, "max": 512, "step": 1, "default": 0 }
+    },
+    {
+      "key": "tint", "label": { "en": "Tint", "fr": "Teinte" },
+      "control": { "type": "color", "default": "#ffffff00" }
+    }
+  ],
+  "presets": [
+    { "label": { "en": "Soft background", "fr": "Arrière-plan doux" }, "values": { "strength": "18" } },
+    { "label": { "en": "Privacy", "fr": "Confidentialité" }, "values": { "strength": "100" } },
+    { "label": { "en": "Frosted glass", "fr": "Verre dépoli" }, "values": { "strength": "14", "tint": "#ffffff33" } },
+    { "label": { "en": "Focus on the middle", "fr": "Attention au centre" }, "values": { "strength": "14", "area": "true", "outside": "true", "width": "50", "height": "70", "roundness": "100", "feather": "120" } },
+    { "label": { "en": "Speed", "fr": "Vitesse" }, "values": { "type": "motion", "motion": "zoom", "strength": "14", "area": "true", "outside": "true", "width": "50", "height": "60", "roundness": "100", "feather": "150" } },
+    { "label": { "en": "Fast pan", "fr": "Panoramique rapide" }, "values": { "type": "motion", "motion": "directional", "strength": "20" } },
+    { "label": { "en": "Spin", "fr": "Rotation" }, "values": { "type": "motion", "motion": "spin", "strength": "10" } },
+    { "label": { "en": "Retro pixels", "fr": "Pixels rétro" }, "values": { "soft": "pixelate", "strength": "6" } },
+    { "label": { "en": "Wide glow of color", "fr": "Large halo de couleur" }, "values": { "soft": "kawase", "strength": "80" } }
+  ]
+}

@@ -1,0 +1,45 @@
+# A tag such as v1.0.0 packs and signs the effect, and publishes it with the
+# pictures of the listing.
+name: release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: read
+jobs:
+  publish:
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: The tag is the version of the plugin
+        run: |
+          test "v$(jq -r .plugin_version plugin.json)" = "$GITHUB_REF_NAME"
+          grep -q "/download/$GITHUB_REF_NAME/" openrecord-listing.json
+          grep -q -- "-${GITHUB_REF_NAME#v}.orplugin" openrecord-listing.json
+      - run: cargo test
+        working-directory: check
+      - run: cargo test
+        working-directory: description
+      # The `or` command of OpenRecord, which packs plugins.
+      - run: cargo install --locked --git https://github.com/BuuDevOff/OpenRecord openrecord-cli --bin or
+      - name: Pack and sign
+        env:
+          PUBLISHER_SEED: ${{ secrets.PUBLISHER_SEED }}
+        run: |
+          printf %s "$PUBLISHER_SEED" | base64 -d > "$RUNNER_TEMP/publisher.seed"
+          mkdir -p dist
+          or plugin pack . --key "$RUNNER_TEMP/publisher.seed" --out dist/studio.openrecord.blur-${GITHUB_REF_NAME#v}.orplugin
+          rm "$RUNNER_TEMP/publisher.seed"
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" --verify-tag --title "OR Blur ${GITHUB_REF_NAME#v}" \
+            --notes "$(jq -r .news openrecord-listing.json)" \
+            dist/*.orplugin openrecord-listing.json \
+            listing/logo.png listing/banner.png listing/kinds.png listing/presets.png listing/privacy.png

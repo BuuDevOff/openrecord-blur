@@ -1,0 +1,34 @@
+{
+  "title": "OR Blur",
+  "author": "BuuDevOff",
+  "description": "Blurs any source, whole or in part: Gaussian, box, dual Kawase, motion, zoom, spin or pixels.",
+  "local_description": {
+    "fr-FR": "Floute une source, entière ou en partie : gaussien, boîte, dual Kawase, mouvement, zoom, rotation ou pixels."
+  },
+  "logo": "https://github.com/BuuDevOff/openrecord-blur/releases/download/v1.0.0/logo.png",
+  "banner": "https://github.com/BuuDevOff/openrecord-blur/releases/download/v1.0.0/banner.png",
+  "image": [
+    {
+      "url": "https://github.com/BuuDevOff/openrecord-blur/releases/download/v1.0.0/kinds.png",
+      "alt": "A drawn road at dusk and the seven kinds of blur on it: Gaussian, box, dual Kawase, pixelate, in one direction, zoom and radial."
+    },
+    {
+      "url": "https://github.com/BuuDevOff/openrecord-blur/releases/download/v1.0.0/presets.png",
+      "alt": "The drawn road through four uses: focus on the middle, speed, frosted glass on an area, and retro pixels."
+    },
+    {
+      "url": "https://github.com/BuuDevOff/openrecord-blur/releases/download/v1.0.0/privacy.png",
+      "alt": "A drawn account page with made-up details, then the same page with the details blurred until nothing can be read."
+    }
+  ],
+  "contact": "contact@openrecord.studio",
+  "file": "studio.openrecord.blur-1.0.0.orplugin",
+  "category": "video-filter",
+  "tags": ["blur", "privacy", "pixelate", "motion", "background"],
+  "details": "Add the effect to a screen, a window, a game, a camera or an image.\n\n- Gaussian, box, dual Kawase, pixelate, in one direction, zoom and radial\n- The whole source, a rectangle, a pill or an ellipse, inside or outside, or a mask of yours\n- Room past the edges, and a tint\n- Nine presets, such as soft background, privacy, frosted glass, speed and retro pixels\n\nIt runs on the graphics card. The guide says which blurs hide a text and which can be undone.",
+  "local_details": {
+    "fr-FR": "Ajoutez l'effet à un écran, une fenêtre, un jeu, une caméra ou une image.\n\n- Gaussien, boîte, dual Kawase, pixels, dans une direction, zoom et radial\n- Toute la source, un rectangle, une pilule ou une ellipse, dedans ou dehors, ou un masque à vous\n- De la place au-delà des bords, et une teinte\n- Neuf préréglages, comme arrière-plan doux, confidentialité, verre dépoli, vitesse et pixels rétro\n\nIl tourne sur la carte graphique. Le guide dit quels flous cachent un texte et lesquels peuvent être défaits."
+  },
+  "news": "First version.",
+  "local_news": { "fr-FR": "Première version." }
+}
