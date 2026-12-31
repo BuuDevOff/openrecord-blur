@@ -65,3 +65,9 @@ fn the_margin_is_the_room_around_the_source() {
     let grow = |margin| effect.description.grow_in(&values(&[("margin", margin)]));
     assert_eq!((grow("0"), grow("40"), grow("9000")), (0, 40, 512));
 }
+
+#[test]
+fn a_source_is_hidden_rather_than_shown_sharp() {
+    let description = effect().description;
+    assert!(description.hides_in(&values(&[])));
+}

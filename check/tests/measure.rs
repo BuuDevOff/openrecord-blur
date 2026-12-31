@@ -54,3 +54,25 @@ fn how_long_each_kind_takes() {
         }
     }
 }
+
+/// Where the time goes: each pass of the dual Kawase blur at 3840 x 2160.
+#[test]
+#[ignore = "a measurement, not a check"]
+fn how_long_each_pass_takes() {
+    let Some(card) = card() else { return };
+    let blur = Blur::new(card);
+    let picture = Picture::from_fn(3840, 2160, |x, y| {
+        let [a, b, ..] = (x * 7 + y * 13).to_le_bytes();
+        [a, b, 255 - a, 255]
+    });
+    let source = blur.upload(&picture);
+    for strength in ["2.7", "3.5", "4.7", "5.7", "6", "18"] {
+        let values = [("soft", "kawase"), ("strength", strength)];
+        let passes = blur.time_passes(&source, &values, 60);
+        let ms: Vec<String> = passes
+            .iter()
+            .map(|time| format!("{:.2}", time.as_secs_f64() * 1000.0))
+            .collect();
+        println!("dual Kawase {strength}: {}", ms.join(" "));
+    }
+}

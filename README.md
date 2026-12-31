@@ -88,7 +88,7 @@ the whole effect, in milliseconds. The computer was doing other work.
 | Box, 18 | 0.20 | 0.32 | 0.69 |
 | Box of 9.4 pixels, the slowest | 0.83 | 1.30 | 2.84 |
 | Dual Kawase, 18 | 0.45 | 0.74 | 1.89 |
-| Dual Kawase of 9.4 pixels, the slowest | 0.43 | 1.09 | 4.04 |
+| Dual Kawase of 9.4 pixels | 0.39 | 0.67 | 1.84 |
 | Pixelate, 18 | 0.22 | 0.35 | 0.72 |
 | In one direction, 18 | 0.44 | 0.86 | 2.66 |
 | In one direction, 100 | 0.67 | 1.41 | 3.52 |
@@ -100,17 +100,18 @@ The weak blurs can cost more than the strong ones: they are made at full size.
 
 ## Limits
 
-- Windows only for now, as OpenRecord runs effects on Direct3D 11. Where an effect
-  cannot run, the source is shown **without** it: do not count on it for a secret.
+- Windows only for now, as OpenRecord runs effects on Direct3D 11.
+- Where the blur cannot run, is not ready, is too slow or is stopped, the source is
+  **not shown at all**, so that it never appears sharp by accident. There is no switch
+  for it: the effect uses its 16 settings. This also holds for a blur that hides nothing.
 - The colors are blurred as they are stored, not in linear light.
 - Past an edge without room around, a blur needs pixels that do not exist: the
   soft blurs take the outer 16 pixels again, the motion blurs a mirror.
 - The area stays where it is on the source: it does not follow what moves
   in it.
 - OpenRecord turns an effect off when it takes more than a quarter of a frame, 4.2 ms at
-  60 frames a second. At 3840 x 2160 the dual Kawase of 6 to 11 pixels is near it on the
-  card above, and slower cards may go past it with other kinds. The Gaussian looks nearly
-  the same and takes less.
+  60 frames a second. The card above stays under it with every kind at 3840 x 2160, by
+  little for the largest motion blurs. Slower cards may go past it.
 - A box and the dual Kawase leave more of a text than the Gaussian: see the guide.
 - The effect has not been used in a stream or a recording yet, nor on AMD and
   Intel cards.

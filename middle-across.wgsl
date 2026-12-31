@@ -81,12 +81,38 @@ fn mean(at: vec2i, axis: vec2i, w: f32) -> vec4f {
   return sum / (2.0 * half);
 }
 
+// The dual Kawase blur of depth 8 has its smallest picture here, half the size
+// of the pass, in the corner: made from the source in one step, it takes six
+// times longer at 3840 x 2160.
+fn eighths() -> vec2f { return ceil(size() * 0.5); }
+fn eighth(at: vec2i) -> vec4f {
+  let cells = eighths();
+  if (any(vec2f(at) >= cells)) { return vec4f(0.0); }
+  let cell = size() / cells;
+  let c = (vec2f(at) + 0.5) * cell - 0.5;
+  let first = vec2i(ceil(c - cell));
+  let last = vec2i(floor(c + cell));
+  let most = vec2i(size()) - 1;
+  var sum = vec4f(0.0);
+  var all = 0.0;
+  for (var y = first.y; y <= last.y; y++) {
+    for (var x = first.x; x <= last.x; x++) {
+      let d = cell - abs(vec2f(f32(x), f32(y)) - c);
+      let from_ = vec2i(x, y);
+      let inside = select(from_, -1 - from_, from_ < vec2i(0));
+      sum += d.x * d.y * pixel(select(inside, 2 * most + 1 - inside, inside > most));
+      all += d.x * d.y;
+    }
+  }
+  return sum / all;
+}
 // Pass 7, 4 times smaller: the middle blur, across. For large blocks, their
 // means across: a point of the picture made stands for a whole block.
 fn effect(uv: vec2f) -> vec4f {
   let n = level();
   if (n < 4) { return vec4f(0.0); }
   let at = vec2i(uv * size());
+  if (n == 8) { return eighth(at); }
   if (n > 4 || soft() == KAWASE) { return pixel(at); }
   let cell = (whole() / size()).x;
   let s = sigma();

@@ -246,6 +246,16 @@ impl Blur {
     /// Every pass on `source`.
     #[must_use]
     pub fn draw(&self, source: &PooledTexture, values: Values) -> PooledTexture {
+        self.draw_timed(source, values, None)
+    }
+
+    /// The same, with `timer` told of each pass.
+    fn draw_timed(
+        &self,
+        source: &PooledTexture,
+        values: Values,
+        mut timer: Option<&mut GpuTimer>,
+    ) -> PooledTexture {
         let params = self.params(values);
         let grow: u32 = self.value("margin", values).parse().unwrap();
         let (width, height) = source.size();
@@ -287,15 +297,15 @@ impl Blur {
                 image: self.mask.as_ref(),
             };
             let shader = &self.shaders[pass.shader];
+            let guard = self.device.lock_context();
+            let span = timer.as_mut().map(|t| t.begin(&guard).unwrap().unwrap());
             self.engine
-                .effect_pass(
-                    &self.device.lock_context(),
-                    shader,
-                    &constants,
-                    inputs,
-                    &output,
-                )
+                .effect_pass(&guard, shader, &constants, inputs, &output)
                 .unwrap();
+            if let (Some(timer), Some(span)) = (timer.as_mut(), span) {
+                timer.end(&guard, span).unwrap();
+            }
+            drop(guard);
             last = Some(output);
         }
         self.device.lock_context().flush();
@@ -334,5 +344,32 @@ impl Blur {
         }
         all.sort();
         all[all.len() / 2]
+    }
+    /// The middle of the times of each pass that runs, in order.
+    #[must_use]
+    pub fn time_passes(
+        &self,
+        source: &PooledTexture,
+        values: Values,
+        turns: usize,
+    ) -> Vec<Duration> {
+        let mut timer = GpuTimer::new(&self.device, 16).unwrap();
+        let mut all: Vec<Vec<Duration>> = Vec::new();
+        for _ in 0..turns {
+            let _made = self.draw_timed(source, values, Some(&mut timer));
+            let guard = self.device.lock_context();
+            let times: Vec<_> = timer
+                .wait_all(&guard)
+                .unwrap()
+                .into_iter()
+                .flatten()
+                .collect();
+            all.resize(times.len(), Vec::new());
+            all.iter_mut()
+                .zip(times)
+                .for_each(|(pass, time)| pass.push(time));
+        }
+        all.iter_mut().for_each(|pass| pass.sort());
+        all.iter().map(|pass| pass[pass.len() / 2]).collect()
     }
 }

@@ -37,20 +37,27 @@ fn blocks_before() -> vec2f { return ceil(whole() * 0.5 / block()); }
 // as a variance in cells of the smallest picture.
 fn kawase() -> vec2f {
   let n = f32(level());
-  let all = max(sigma() * sigma() / (n * n), KAWASE_LEAST);
+  // Made smaller in two steps, the source is wider by 4 than in one.
+  let steps = select(0.0, 4.0, n > 4.0);
+  let all = max((sigma() * sigma() - steps) / (n * n), 0.45);
   let up = select(all, min(0.5 * (all + KAWASE_LEAST), 2.1), n > 8.0);
-  return vec2f(sqrt(2.25 * up - 0.886), all - up);
+  return vec2f(sqrt(2.25 * up - 0.886), max(all - up, 0.0));
 }
 // The way up of the dual Kawase blur: eight points around.
-fn kawase_up(uv: vec2f) -> vec4f {
-  let o = kawase().x / picture_size();
+// The picture read is the first cells of the texture, all of it but in one pass.
+fn kawase_up(uv: vec2f, cells: vec2f) -> vec4f {
+  let o = vec2f(kawase().x);
+  let p = uv * cells;
+  let all = picture_size();
   let h = o * 0.5;
   var sum = vec4f(0.0);
   for (var i = 0; i < 4; i++) {
     let side = f32(i & 1) * 2.0 - 1.0;
     let flat = i < 2;
-    sum += picture(uv + side * select(vec2f(0.0, o.y), vec2f(o.x, 0.0), flat));
-    sum += 2.0 * picture(uv + side * vec2f(h.x, select(-h.y, h.y, flat)));
+    let one = p + side * select(vec2f(0.0, o.y), vec2f(o.x, 0.0), flat);
+    let two = p + side * vec2f(h.x, select(-h.y, h.y, flat));
+    sum += picture(clamp(one, vec2f(0.5), cells - 0.5) / all);
+    sum += 2.0 * picture(clamp(two, vec2f(0.5), cells - 0.5) / all);
   }
   return sum / 12.0;
 }
@@ -77,41 +84,9 @@ fn spline(uv: vec2f) -> vec4f {
   return sum;
 }
 
-// The source made smaller. Each point is the mean of the pixels around: under a
-// tent of two cells, so that nothing fine is left to shimmer, or of its cell
-// alone. Past the edges the pixels are those before them, as in a mirror.
-fn smaller(uv: vec2f, tent: bool) -> vec4f {
-  let source = original_size();
-  let most = vec2i(source) - 1;
-  let cell = source / size();
-  let c = uv * source - 0.5;
-  let reach = select(cell * 0.5 + 0.5, cell, tent);
-  let first = vec2i(ceil(c - reach));
-  let last = vec2i(floor(c + reach));
-  var sum = vec4f(0.0);
-  var all = 0.0;
-  for (var y = first.y; y <= last.y; y++) {
-    for (var x = first.x; x <= last.x; x++) {
-      let at = vec2i(x, y);
-      let d = reach - abs(vec2f(at) - c);
-      let w = select(min(d.x, 1.0) * min(d.y, 1.0), d.x * d.y, tent);
-      let inside = select(at, -1 - at, at < vec2i(0));
-      sum += w * original_pixel(select(inside, 2 * most + 1 - inside, inside > most));
-      all += w;
-    }
-  }
-  return sum / all;
-}
-
-// Pass 5, 8 times smaller: on the way up from 16, or the start of a dual
-// Kawase blur of that depth.
+// Pass 5, 8 times smaller: on the way up from 16.
 fn effect(uv: vec2f) -> vec4f {
-  let n = level();
-  if (soft() == KAWASE) {
-    if (n == 8) { return smaller(uv, true); }
-    if (n == 16) { return kawase_up(uv); }
-    return vec4f(0.0);
-  }
-  if (n == 16) { return spline(uv); }
-  return vec4f(0.0);
+  if (level() != 16) { return vec4f(0.0); }
+  if (soft() == KAWASE) { return kawase_up(uv, picture_size()); }
+  return spline(uv);
 }

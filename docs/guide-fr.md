@@ -66,9 +66,12 @@ Et gardez en tête :
   que vous cachez. La longueur d'un texte et ses couleurs se devinent encore.
 - Ne cachez rien avec un masque qui contient du gris : le gris laisse passer une
   partie de la source.
-- Si l'effet ne peut pas tourner, OpenRecord montre la source **sans** lui. C'est
-  le cas sous Linux et macOS pour l'instant, quand l'image n'est pas faite sur la
-  carte graphique, et quand OpenRecord arrête un effet trop lent. Regardez votre
-  image avant de passer en direct.
+- Si le flou ne peut pas tourner, OpenRecord ne montre pas la source du tout, plutôt
+  que de la montrer nette. C'est le cas là où OpenRecord ne fait pas tourner les
+  effets, comme sous Linux et macOS pour l'instant, pendant que l'effet se prépare,
+  quand il est trop lent pour la carte graphique, et quand le plugin est arrêté. Il en
+  va ainsi de tous les flous, même de ceux qui ne cachent rien. Une source dont vous
+  retirez ou coupez le filtre est montrée nette. Regardez votre image avant de passer
+  en direct.
 - Pour un mot de passe, un numéro de carte ou une clé, ne floutez pas : couvrez
   avec une image ou une couleur opaque, ou ne montrez pas la fenêtre du tout.
