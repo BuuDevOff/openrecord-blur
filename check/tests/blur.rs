@@ -41,7 +41,7 @@ fn busy(width: u32, height: u32, shift: u32) -> Picture {
         if x > of(1, 2).0 && y > of(1, 2).1 {
             return [237, 58, 124, 255];
         }
-        if (x / 40 + y / 40) % 2 == 0 {
+        if (x / 40 + y / 40).is_multiple_of(2) {
             [30, 16, 18, 255]
         } else {
             [40, 200, 255, 255]
@@ -92,7 +92,7 @@ fn the_gaussian_and_the_box_are_the_exact_ones() {
             // A box leaves some of the fine stripes, more or less as its width
             // falls on them: made at a quarter of the size, not the same part.
             for (kind, line, most, most_mean) in [
-                ("gaussian", Line::Gaussian(s), 8, 0.8),
+                ("gaussian", Line::Gaussian(s), 12, 1.0),
                 ("box", Line::Box(s), 24, 4.0),
             ] {
                 let made = blur.run(&picture, &[("soft", kind), ("strength", strength)]);

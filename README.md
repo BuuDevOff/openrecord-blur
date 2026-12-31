@@ -22,7 +22,7 @@ blurs can be undone.
 
 ## Install
 
-You need a version of OpenRecord with host API 0.1.4. Add the plugin to the
+Needs an OpenRecord version after 1.0.0-beta.1 (host API 0.1.4). Add the plugin to the
 Marketplace, from its file or from its link:
 
 ```sh
@@ -57,13 +57,21 @@ the motion blurs run two passes instead of the eleven of the others.
 computed on the processor in 64 bits, on a hard test picture of 653 x 371: black and
 white stripes of 3 pixels, a thin line, squares.
 
-@@QUALITY@@
+| Strength | Gaussian: largest error, of 255 | mean (rms) | Box: largest | mean (rms) |
+|---|---|---|---|---|
+| 1 | 1 | 0.05 | 1 | 0.04 |
+| 5 | 3 | 0.59 | 1 | 0.13 |
+| 9.5 | 5 | 0.43 | 17 | 3.44 |
+| 18 | 5 | 0.43 | 7 | 1.52 |
+| 32 | 10 | 0.61 | 5 | 1.01 |
+| 60 | 6 | 0.72 | 3 | 0.50 |
+| 100 | 6 | 0.85 | 2 | 0.42 |
 
 A box leaves a part of fine stripes, by nature. Its largest errors are on them,
 just above 9.5, where it starts to be made at a quarter of the size.
 
 **Moved by a pixel**, the same test picture gives the same blur moved by a pixel,
-within 2 of 255 for the Gaussian, 3 for the dual Kawase and 4 for the box.
+within 2 of 255 for the Gaussian, 3 for the dual Kawase and 5 for the box.
 
 **Privacy.** Two numbers one digit apart, in digits of 14, 21 and 35 pixels, differ by
 1 of 255 at most after the privacy preset. In digits of 35 pixels they differ by 11
@@ -72,7 +80,20 @@ after a Gaussian of 18, and by 27 after blocks of 24 pixels.
 **Time on the card**, RTX 3090 Ti, Windows 11, 2026-12-31, middle of 60 drawings of
 the whole effect, in milliseconds. The computer was doing other work.
 
-@@TIMES@@
+| | 1920 x 1080 | 2560 x 1440 | 3840 x 2160 |
+|---|---|---|---|
+| Gaussian, 18 | 0.28 | 0.47 | 1.16 |
+| Gaussian, 100 | 0.29 | 0.46 | 1.23 |
+| Gaussian of 4.9 pixels, the slowest | 0.63 | 1.26 | 2.88 |
+| Box, 18 | 0.20 | 0.32 | 0.69 |
+| Box of 9.4 pixels, the slowest | 0.83 | 1.30 | 2.84 |
+| Dual Kawase, 18 | 0.45 | 0.74 | 1.89 |
+| Dual Kawase of 9.4 pixels, the slowest | 0.43 | 1.09 | 4.04 |
+| Pixelate, 18 | 0.22 | 0.35 | 0.72 |
+| In one direction, 18 | 0.44 | 0.86 | 2.66 |
+| In one direction, 100 | 0.67 | 1.41 | 3.52 |
+| Zoom, 100 | 0.66 | 1.16 | 3.28 |
+| Radial, 100 | 0.89 | 1.44 | 3.22 |
 
 The weak blurs can cost more than the strong ones: they are made at full size.
 
@@ -84,8 +105,13 @@ The weak blurs can cost more than the strong ones: they are made at full size.
 - The colors are blurred as they are stored, not in linear light.
 - Past an edge without room around, a blur needs pixels that do not exist: the
   soft blurs take the outer 16 pixels again, the motion blurs a mirror.
-- The offset of the area is in parts of the source: it does not follow what moves
+- The area stays where it is on the source: it does not follow what moves
   in it.
+- OpenRecord turns an effect off when it takes more than a quarter of a frame, 4.2 ms at
+  60 frames a second. At 3840 x 2160 the dual Kawase of 6 to 11 pixels is near it on the
+  card above, and slower cards may go past it with other kinds. The Gaussian looks nearly
+  the same and takes less.
+- A box and the dual Kawase leave more of a text than the Gaussian: see the guide.
 - The effect has not been used in a stream or a recording yet, nor on AMD and
   Intel cards.
 
@@ -97,7 +123,7 @@ cargo test                              # every kind, on the software device and
 cargo test --test measure -- --ignored --nocapture
 cargo run --example pictures            # draws the pictures of the listing
 cd ../description
-cargo test                              # effect.json, as OpenRecord reads it
+cargo test                              # in the code of OpenRecord that reads and runs it
 cd ..
 or plugin check .
 or plugin pack . --key <seed file>      # signs and packs the plugin

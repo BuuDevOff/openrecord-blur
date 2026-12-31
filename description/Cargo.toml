@@ -1,4 +1,5 @@
-# Tests of effect.json with the code of OpenRecord that reads it. Apart from
+# Tests of effect.json and of the shaders in the code of OpenRecord that reads
+# and runs them. Apart from
 # `check`, whose tests need less of OpenRecord to be built.
 [package]
 name = "blur-description"
@@ -11,6 +12,12 @@ publish = false
 [dev-dependencies]
 openrecord-domain = { git = "https://github.com/BuuDevOff/OpenRecord" }
 openrecord-plugins = { git = "https://github.com/BuuDevOff/OpenRecord" }
+
+[target.'cfg(windows)'.dev-dependencies]
+openrecord-application = { git = "https://github.com/BuuDevOff/OpenRecord" }
+openrecord-compositor = { git = "https://github.com/BuuDevOff/OpenRecord" }
+openrecord-gpu = { git = "https://github.com/BuuDevOff/OpenRecord" }
+openrecord-media-core = { git = "https://github.com/BuuDevOff/OpenRecord" }
 
 [profile.dev]
 debug = 0

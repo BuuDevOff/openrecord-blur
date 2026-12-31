@@ -669,8 +669,8 @@ checksum = "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50"
 [[package]]
 name = "openrecord-gpu"
 version = "1.0.0-beta.1"
-source = "git+https://github.com/BuuDevOff/OpenRecord#bd039b0d912c63e7a6d1eacd38c3e1d7374920c9"
 dependencies = [
+ "naga",
  "openrecord-media-core",
  "pollster",
  "thiserror 1.0.69",
@@ -682,7 +682,6 @@ dependencies = [
 [[package]]
 name = "openrecord-media-core"
 version = "1.0.0-beta.1"
-source = "git+https://github.com/BuuDevOff/OpenRecord#bd039b0d912c63e7a6d1eacd38c3e1d7374920c9"
 dependencies = [
  "thiserror 1.0.69",
 ]
